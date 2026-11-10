@@ -1,0 +1,145 @@
+{
+  "lorem": "La pagina richiesta non è stata trovata o non è più disponibile. Puoi tornare alla home o contattarci se il problema continua.",
+  "light": "Chiaro",
+  "dark": "Scuro",
+  "system": "Sistema",
+  "next": "Avanti",
+  "previous": "Indietro",
+  "open": "Apri",
+  "code_example": "Esempio di codice",
+  "copied": "Copiato",
+  "close": "Chiudi",
+  "home": "Home",
+  "breadcrumb": "Breadcrumb",
+  "features": "Funzionalità",
+  "changelog": "Registro modifiche",
+  "contact": "Contatto",
+  "header": {
+    "skip_to_content": "Vai al contenuto",
+    "nav": "Navigazione principale",
+    "menu": "Menu"
+  },
+  "selectTheme": "Seleziona un tema",
+  "selectLanguage": "Seleziona una lingua",
+  "chooseAFile": "Scegli un file",
+  "browse": "Sfoglia",
+  "error": {
+    "back_to_home": "Torna alla home",
+    "contact_us": "Contattaci"
+  },
+  "errors": {
+    "fileTooLarge": "Il file selezionato è troppo grande."
+  },
+  "index": {
+    "package_manager": "Gestore di pacchetti",
+    "copy_command": "Copia comando: {step}",
+    "nuxt": "Nuxt",
+    "thomas_template": "Thomas Template",
+    "with_this_template_you_can_build_interactive_apps_faster_and_easier": "Un template Nuxt 4 pronto da personalizzare per creare interfacce moderne, tipizzate e manutenibili più velocemente.",
+    "get_started": "Inizia",
+    "features": "Funzionalità",
+    "core-features": "Basi incluse",
+    "go_further": "Vai oltre",
+    "view_on_github": "Vedi su GitHub",
+    "build_in_minutes_scale_for_years": "Parti in fretta. Mantieni una base solida.",
+    "item": {
+      "template_with_vue_and_nuxt": "Nuxt 4, Vue 3 e Composition API",
+      "build_and_launch_faster": "Una base pronta per prototipi e rilasci",
+      "tooling_ready": "Lint, formattazione e typecheck già configurati",
+      "plugins_integrations": "Pinia, i18n e icone integrati",
+      "written_in_typescript": "Codice applicativo tipizzato con TypeScript",
+      "reset_variables_and_mixins_in_scss": "SCSS strutturato con variabili, mixin e reset"
+    },
+    "get_started-section": {
+      "title": "Inizia",
+      "description": "Il template offre una struttura Nuxt chiara fin dalla prima installazione: pagine, componenti, store, composable, stili globali e dati riutilizzabili sono già organizzati.",
+      "how_to_install": "Installa il progetto con pochi comandi:",
+      "step_1": "Clona il repository",
+      "step_2": "Installa le dipendenze",
+      "step_3": "Avvia il server locale",
+      "philosophy_title": "Filosofia del progetto",
+      "philosophy_speed": "Velocità: elimina la configurazione ripetitiva per concentrarti sul prodotto.",
+      "philosophy_scalability": "Struttura: mantieni cartelle leggibili mentre il progetto cresce.",
+      "philosophy_dx": "Esperienza sviluppatore: tipizzazione forte, auto-import e convenzioni Nuxt coerenti.",
+      "docs": "Il README documenta comandi, moduli inclusi e scelte tecniche del template.",
+      "see_readme_file": "Leggi la documentazione"
+    },
+    "features-section": {
+      "title": "Funzionalità",
+      "description": "Uno stack compatto e coerente per creare un’applicazione Nuxt senza partire da una pagina vuota.",
+      "modern_stack": "Stack moderno",
+      "tooling": "Strumenti per sviluppatori",
+      "best_practices": "Convenzioni pronte all’uso"
+    },
+    "core_features-section": {
+      "title": "Basi incluse",
+      "architecture_title": "Architettura leggibile",
+      "architecture_desc": "Un’organizzazione pensata per separare pagine, componenti riutilizzabili, store, utility e stili condivisi.",
+      "typescript_title": "TypeScript fin dall’inizio",
+      "typescript_desc": "Tipi espliciti aiutano a proteggere componenti, dati condivisi e modifiche future.",
+      "scss_title": "Sistema SCSS",
+      "scss_desc": "Variabili, mixin, reset e stili globali sono centralizzati per mantenere coerente l’interfaccia.",
+      "folder": {
+        "components": "Cartella components",
+        "layout": "Cartella layouts",
+        "plugin": "Cartella plugins",
+        "middleware": "Cartella middleware",
+        "utils": "Cartella utils"
+      }
+    },
+    "contact-section": {
+      "title": "Contatto",
+      "description": "Hai una domanda sul template, un’idea di miglioramento o un progetto da avviare? Invia un messaggio con il modulo qui sotto.",
+      "fields": {
+        "name": {
+          "label": "Nome",
+          "placeholder": "Il tuo nome"
+        },
+        "email": {
+          "label": "Email",
+          "placeholder": "tu{'@'}email.com"
+        },
+        "subject": {
+          "label": "Oggetto",
+          "placeholder": "Di cosa tratta la richiesta?"
+        },
+        "message": {
+          "label": "Messaggio",
+          "placeholder": "Descrivi la tua richiesta"
+        }
+      },
+      "submit": "Invia messaggio",
+      "success": "Grazie, il tuo messaggio è stato ricevuto.",
+      "errors": {
+        "required": "Questo campo è obbligatorio.",
+        "email": "Inserisci un indirizzo email valido."
+      }
+    },
+    "faq-section": {
+      "title": "Domande frequenti"
+    }
+  },
+  "features-page": {
+    "all_the_included_features": "Tutte le funzionalità incluse"
+  },
+  "faq": {
+    "q1": "A cosa serve questo template Nuxt?",
+    "a1": "Fornisce una base Nuxt 4 pulita per avviare rapidamente un’app con Vue 3, TypeScript, Pinia, i18n, SCSS e Nuxt Icon.",
+    "q2": "Come installo il progetto?",
+    "a2": "Clona il repository, installa le dipendenze con npm install e poi esegui npm run dev dalla radice del progetto.",
+    "q3": "Posso usarlo per un progetto cliente?",
+    "a3": "Sì, puoi usarlo come base per lavori personali o professionali rispettando la licenza del repository.",
+    "q4": "Il template è pensato per Nuxt 4?",
+    "a4": "Sì, usa Nuxt 4 con la directory app/ come sorgente principale dell’applicazione.",
+    "q5": "Le traduzioni sono già configurate?",
+    "a5": "Sì, il progetto include {'@'}nuxtjs/i18n e file di messaggi per più lingue.",
+    "q6": "Posso personalizzare lo stile?",
+    "a6": "Sì, variabili, mixin e stili SCSS condivisi rendono semplice adattare l’identità visiva.",
+    "q7": "Quali strumenti di validazione include?",
+    "a7": "Il progetto include ESLint, Stylelint, Prettier e il typecheck Nuxt per controllare la qualità del codice.",
+    "q8": "Come aggiungo una nuova pagina?",
+    "a8": "Aggiungi un file in app/pages/. Nuxt genera automaticamente la rotta corrispondente.",
+    "q9": "Dove modifico le funzionalità mostrate?",
+    "a9": "I dati delle funzionalità sono centralizzati in app/utils/features.ts e tipizzati con app/types/Feature.ts."
+  }
+}

@@ -1,0 +1,63 @@
+@use "../../fonts/Inter/Inter";
+@use "../../fonts/DM_Sans/DM_Sans";
+
+$font-face-unicode-range: "U+000-5FF"; // Latin glyphs
+
+/* 
+ * Default Font Families
+ */
+
+$font-name-system: system-ui;
+$font-family-system: $font-name-system, sans-serif;
+
+/* 
+ * Font Sizes
+ */
+
+$font-size-2xs: 0.75rem; // 12px
+$font-size-sm: 0.875rem; // 14px
+$font-size-base: 1rem; // 16px
+$font-size-md: 1.125rem; // 18px
+$font-size-lg: 1.25rem; // 20px
+$font-size-xl: 1.5rem; // 24px
+$font-size-2xl: 1.875rem; // 30px
+$font-size-3xl: 2.25rem; // 36px
+$font-size-4xl: 3rem; // 48px
+$font-size-5xl: 3.5rem; // 56px
+$font-size-6xl: 3.75rem; // 60px
+$font-size-7xl: 5rem; // 80px
+$font-size-8xl: 6.25rem; // 100px
+
+$font-weight-thin: 100;
+$font-weight-extra-light: 200;
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-book: 400;
+$font-weight-medium: 500;
+$font-weight-middle: 500;
+$font-weight-semibold: 600;
+$font-weight-demi: 600;
+$font-weight-bold: 700;
+$font-weight-heavy: 700;
+$font-weight-extra-bold: 800;
+$font-weight-black: 900;
+
+/* 
+ * Line Heights
+ */
+
+$line-height-icon: 1;
+$line-height-default: 1.5;
+
+/**
+  * Device Pixel Ratio Scaling
+  *
+  * Used to compensate for OS-level zoom settings
+  * (e.g., 125% Windows scaling).
+  *
+  * Set to:
+  * - null → disable feature
+  * - $size-base * 0.75 → compensate 125% zoom
+  * - $size-base → default behavior
+  */
+$size-device-pixel-ratio: $font-size-base * 1;

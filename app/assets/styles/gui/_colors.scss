@@ -1,0 +1,43 @@
+// [Name that color](http://chir.ag/projects/name-that-color)
+
+// Contrasts
+$color-white: #fff;
+$color-black: #000;
+$color-alabaster: #fafafa;
+$color-shark: #151515;
+
+// Grey variants
+$color-grey: grey;
+$color-mid-gray: #636363;
+$color-tuna: #0b0b0b;
+$color-westar: #f2f2f2;
+$color-manatee: #868686;
+
+// Red variants
+$color-red: red;
+
+// Orange variants
+$color-orange: orange;
+
+// Yellow variants
+$color-yellow: yellow;
+
+// Green variants
+$color-green: green;
+$color-ocean-green: #44bd87;
+
+// Blue variants
+$color-blue: blue;
+
+// Purple variants
+$color-purple: purple;
+
+// Pink variants
+$color-pink: pink;
+
+// Custom
+$color-primary: #00dc82;
+$color-valid: #00bd6c;
+$color-error: #ee343b;
+$color-warning: #f5a500;
+$color-info: var(--base-accent-text-color);

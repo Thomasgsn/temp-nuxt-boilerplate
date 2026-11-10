@@ -1,0 +1,36 @@
+@use "../variables/theme" as *;
+
+/**
+  * Create container queries properly.
+  *
+  * Use this for:
+  * - Responsive design
+  *
+  * @param {Number.Unit} $max-width
+  * - Set the max-width property
+  *
+  * @param {Number.Unit} $spacing
+  * - Set the padding-inline property
+  *
+  * // Example
+  *
+  * @include container($default-max-width, $spacing);
+  */
+
+@mixin container($max-width, $spacing: 0) {
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: $spacing;
+}
+
+@mixin container-size($value, $property: min-width, $name: "") {
+  @container #{$name} (#{$property}: #{$value}) {
+    @content;
+  }
+}
+
+@mixin container-size-between($min, $max, $name: "") {
+  @container #{$name} (min-width: #{$min}) and (max-width: #{$max}) {
+    @content;
+  }
+}

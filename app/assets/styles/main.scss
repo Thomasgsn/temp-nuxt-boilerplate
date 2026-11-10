@@ -1,0 +1,90 @@
+@charset "utf-8";
+
+@use "./lib" as *;
+@use "./gui" as *;
+
+.sr-only {
+  @include sr-only;
+}
+
+:root {
+  --color-scheme: light;
+  --background: #fcfcfc;
+  --foreground: #0b0b0b;
+  --card: #f5f5f5;
+  --muted-foreground: #636363;
+  --border: #0b0b0b0f;
+  --border-strong: #0b0b0b1f;
+  --accent: #f13f74;
+  --accent-foreground: #fcfcfc;
+  --neon: #45e059;
+  --violet: #a37aff;
+  --destructive: #ee343b;
+  --success: #00bd6c;
+  --warning: #f5a500;
+  --glass-bg: #fcfcfc8c;
+  --glass-border: #0b0b0b14;
+  --glass-strong-bg: #ffffffb3;
+  --glass-thin-bg: #ffffff73;
+  --primary: #00dc82;
+  --primary-foreground: #0b0b0b;
+  --primary-color: var(--primary);
+  --base-bg-color: var(--background);
+  --base-text-color: var(--foreground);
+  --base-accent-text-color: var(--muted-foreground);
+  --header-bg-color: var(--background);
+  --base-border-color: var(--foreground);
+  --accent-text-color: var(--foreground);
+  --focus-color: color-mix(in srgb, var(--foreground) 40%, transparent);
+  --surface-color: var(--card);
+  --surface-hover-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --border-color: var(--border);
+  --radius-control: 0.75rem;
+  --radius-card: 1rem;
+  --radius-pill: 9999px;
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --shadow-soft: 0 0 0 1px var(--border);
+  --shadow-raised: 0 0 0 1px var(--border-strong);
+}
+
+:root.dark {
+  --color-scheme: dark;
+  --background: #151515;
+  --foreground: #f2f2f2;
+  --card: #1c1c1c;
+  --muted-foreground: #868686;
+  --border: #ffffff0d;
+  --border-strong: #ffffff1a;
+  --accent: #fc7b9d;
+  --accent-foreground: #151515;
+  --glass-bg: #1c1c1c8c;
+  --glass-border: #ffffff14;
+  --glass-strong-bg: #1c1c1c99;
+  --glass-thin-bg: #15151573;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: 4px;
+}
+
+.layout__main {
+  scroll-margin-top: calc(#{$header-height} + 1rem);
+
+  &:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

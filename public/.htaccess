@@ -1,0 +1,122 @@
+# ######################################################################
+# # SECURITY HEADERS                                                   #
+# ######################################################################
+
+Header always set Strict-Transport-Security "max-age=63072000; preload"
+Header always set X-XSS-Protection 1
+Header always set Permissions-Policy "\
+  accelerometer=(self), \
+  ambient-light-sensor=(self), \
+  autoplay=(self), \
+  battery=(self), \
+  camera=(self), \
+  display-capture=(self), \
+  document-domain=(self), \
+  encrypted-media=(self), \
+  execution-while-not-rendered=(self), \
+  execution-while-out-of-viewport=(self), \
+  fullscreen=(self), \
+  gamepad=(self), \
+  geolocation=(self), \
+  gyroscope=(self), \
+  hid=(self), \
+  identity-credentials-get=(self), \
+  idle-detection=(self), \
+  local-fonts=(self), \
+  magnetometer=(self), \
+  microphone=(self), \
+  midi=(self), \
+  payment=(self), \
+  picture-in-picture=(self), \
+  publickey-credentials-create=(self), \
+  publickey-credentials-get=(self), \
+  screen-wake-lock=(self), \
+  serial=(self), \
+  speaker-selection=(self), \
+  storage-access=(self), \
+  usb=(self), \
+  web-share=(self), \
+  xr-spatial-tracking=(self) \
+"
+Header always set Referrer-Policy no-referrer-when-downgrade
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+# Content-Security-Policy Config
+# https://developer.mozilla.org/fr/docs/Web/HTTP/CSP
+# https://developer.mozilla.org/fr/docs/Web/HTTP/Headers/Content-Security-Policy/default-src
+# If there are iframes maybe for youtbe widget or others, update the 'child-src' CSP sources
+Header always set Content-Security-Policy "\
+    img-src \
+        'self' data: \
+    ; \
+    frame-src \
+        'self' \
+    ; \
+    script-src \
+        'self' 'unsafe-eval' 'unsafe-inline' \
+    ; \
+    object-src 'self' \
+"
+
+# ######################################################################
+# # BASIC AUTH                                                         #
+# ######################################################################
+
+SetEnvIf Host localhost local
+
+SetEnvIf preprod 1 auth
+SetEnvIf local 1 !auth
+SetEnvIf whitelistips 1 !auth
+
+# Define auth access
+AuthName "Private access"
+AuthType Basic
+
+# First, allow everybody
+Order Allow,Deny
+Satisfy any
+Allow from all
+Require valid-user
+
+# Then, deny only if required
+Deny from env=auth
+
+# #######################################################################
+# # BEGIN Your project config                                           #
+# #######################################################################
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Disable automatic trailing slash redirect for directories
+    DirectorySlash Off
+
+    # Redirect Trailing Slashes (even for folders)
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Serve index.html for directories accessed without trailing slash
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_FILENAME}/index.html -f
+    RewriteRule ^(.*)$ $1/index.html [L]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.html [L]
+</IfModule>
+
+<filesMatch "\.html$">
+    FileETag None
+    Header unset ETag
+    Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+    Header set Pragma "no-cache"
+    Header set Expires "Wed, 11 Jan 1984 05:00:00 GMT"
+</filesMatch>

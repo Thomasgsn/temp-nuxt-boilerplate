@@ -1,0 +1,20 @@
+/**
+  * Important:
+  * - The element must have a defined width.
+  * - Padding-bottom may visually reveal extra lines.
+  *
+  *
+  * @include text-overflow-multiline(4);
+  */
+
+@mixin text-overflow-multiline($line-clamp: 2, $box-orient: vertical) {
+  overflow: hidden;
+
+  // Modern specification (progressively supported)
+  line-clamp: $line-clamp;
+
+  // WebKit fallback (most widely supported solution)
+  display: -webkit-box;
+  -webkit-line-clamp: $line-clamp;
+  -webkit-box-orient: $box-orient;
+}

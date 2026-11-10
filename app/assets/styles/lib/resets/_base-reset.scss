@@ -1,0 +1,54 @@
+@use "../../gui/colors" as *;
+@use "../../gui/fonts" as *;
+@use "../../gui/font-faces" as *;
+
+::selection {
+  text-shadow: none;
+  color: var(--selection-color, #{$color-white});
+  background-color: var(--selection-background-color, rgba($color-primary, 0.5));
+}
+
+html {
+  color-scheme: var(--color-scheme);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  font-size: $font-size-base;
+  color: var(--base-text-color);
+  font-family: Geist, ui-sans-serif, system-ui, sans-serif;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-default;
+  background-color: var(--base-bg-color);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0ms;
+    transition-delay: 0ms;
+
+    // Remove scroll smooth default behavior
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+
+  --scroll-padding-top: 0;
+}
+
+body.overflow-hidden {
+  overflow: hidden;
+}
+
+// Main layout element can hav a container-type property to create a fallback for container queries.
+section,
+article,
+aside,
+form {
+  container-type: inline-size;
+}

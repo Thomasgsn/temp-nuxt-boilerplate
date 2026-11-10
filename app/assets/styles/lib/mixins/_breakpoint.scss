@@ -1,0 +1,42 @@
+/**
+  * Based on standard CSS Media Queries:
+  * https://developer.mozilla.org/en-US/docs/Web/CSS/@media
+  *
+  * Use this for:
+  * - Responsive design
+  *
+  * @param {Number.Unit} $value
+  * - Set the breakpoint size
+  *
+  * @param {Number.Unit} $value
+  * - min-width (default): Set the query
+  *
+  * @param {Number.Unit} $value
+  * - screen (default): Set the observed element
+  *
+  * // Example
+  *
+  * @include breakpoint(48rem) {
+  *   ...
+  * }
+  */
+
+@mixin breakpoint($value, $property: min-width, $context: screen) {
+  @media #{$context} and (#{$property}: #{$value}) {
+    @content;
+  }
+}
+
+/**
+  * Generates a ranged media query using min-width and max-width.
+  *
+  * @include breakpoint-between(768px, 1023px) {
+  *   ...
+  * }
+  */
+
+@mixin breakpoint-between($min, $max, $context: screen) {
+  @media #{$context} and (min-width: #{$min}) and (max-width: #{$max}) {
+    @content;
+  }
+}

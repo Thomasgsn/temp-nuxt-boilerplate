@@ -1,0 +1,48 @@
+/**
+  * Visually hides an element while keeping it accessible to screen readers.
+  *
+  * Use this for:
+  * - Accessible labels for icon-only buttons
+  * - Additional descriptive text for assistive technologies
+  * - "Skip to content" links (when $focusable is true)
+  *
+  * @param {Boolean} $focusable
+  * - false (default): Always visually hidden
+  * - true: Becomes visible when focused (useful for keyboard navigation)
+  *
+  * // Example
+  *
+  * .sr-only {
+  *   @include sr-only();
+  * }
+  *
+  * .skip-link {
+  *   @include sr-only(true);
+  * }
+  */
+
+@mixin sr-only($focusable: false) {
+  @if $focusable {
+    &:not(:focus, :focus-visible, :active) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      white-space: nowrap;
+      border: 0;
+      clip-path: inset(50%);
+    }
+  } @else {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    white-space: nowrap;
+    border: 0;
+    clip-path: inset(50%);
+  }
+}

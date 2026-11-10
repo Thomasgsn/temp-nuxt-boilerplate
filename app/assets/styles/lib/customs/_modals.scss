@@ -1,0 +1,195 @@
+@use "../../gui/colors" as *;
+@use "../variables/z-index" as *;
+
+.modal {
+  &__wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: $modal-z-index;
+    container-type: inline-size;
+    container-name: modal;
+    border: none;
+    padding: 0;
+    background: transparent;
+
+    &::backdrop {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    &--black {
+      background-color: rgba($color-black, 1);
+    }
+
+    &--darker {
+      background-color: rgba($color-black, 0.75);
+    }
+
+    &--dark {
+      background-color: rgba($color-black, 0.5);
+    }
+
+    &--medium {
+      background-color: rgba($color-black, 0.37);
+    }
+
+    &--light {
+      background-color: rgba($color-black, 0.25);
+    }
+
+    &--none {
+      background-color: transparent;
+    }
+  }
+
+  &__content {
+    position: fixed;
+    background: var(--background);
+    box-shadow:
+      0 0 0 1px var(--border-strong),
+      0 24px 60px -20px rgb(0 0 0 / 45%);
+    z-index: 1;
+
+    ::-webkit-scrollbar {
+      width: 0.25rem;
+    }
+
+    &--top,
+    &--bottom {
+      width: 100%;
+      left: 0;
+    }
+
+    &--left,
+    &--right {
+      height: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    &--top {
+      top: 0;
+      border-bottom-left-radius: 1rem;
+      border-bottom-right-radius: 1rem;
+    }
+
+    &--bottom {
+      bottom: 0;
+      border-top-left-radius: 1rem;
+      border-top-right-radius: 1rem;
+    }
+
+    &--left {
+      left: 0;
+      border-top-right-radius: 1rem;
+      border-bottom-right-radius: 1rem;
+    }
+
+    &--right {
+      right: 0;
+      border-top-left-radius: 1rem;
+      border-bottom-left-radius: 1rem;
+    }
+
+    &--center {
+      border-radius: 1.5rem;
+    }
+  }
+
+  &__close-button {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.25rem;
+    z-index: 1;
+
+    &--margin-simple {
+      margin: 0.875rem;
+    }
+
+    &--margin-huge {
+      margin: 1rem;
+    }
+
+    &--margin-none {
+      margin: 0.5rem;
+    }
+  }
+}
+
+// Transition animations
+.modal-anim-enter-active,
+.modal-anim-leave-active {
+  transition: opacity 0.2s ease-out;
+
+  .modal__overlay {
+    transition: opacity 0.2s ease-out;
+  }
+
+  .modal__content {
+    transition: transform 0.2s ease-out;
+  }
+}
+
+.modal-anim-enter-from,
+.modal-anim-leave-to {
+  opacity: 0;
+
+  .modal__overlay {
+    opacity: 0;
+  }
+
+  .modal__content {
+    &--top {
+      transform: translateY(-100%);
+    }
+
+    &--bottom {
+      transform: translateY(100%);
+    }
+
+    &--left {
+      transform: translateX(-100%) translateY(-50%);
+    }
+
+    &--right {
+      transform: translateX(100%) translateY(-50%);
+    }
+  }
+}
+
+.modal-anim-enter-to,
+.modal-anim-leave-from {
+  opacity: 1;
+
+  .modal__overlay {
+    opacity: 1;
+  }
+
+  .modal__content {
+    transform: translateY(0);
+
+    &--left,
+    &--right {
+      transform: translateX(0) translateY(-50%);
+    }
+  }
+}

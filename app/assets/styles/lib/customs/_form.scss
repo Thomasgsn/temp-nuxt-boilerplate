@@ -1,0 +1,144 @@
+@use "../../gui/colors" as *;
+@use "../mixins/breakpoint" as *;
+@use "../variables/breakpoints" as *;
+
+.base-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap, 1rem);
+
+  &--full-width {
+    width: 100%;
+  }
+
+  &--fit {
+    width: fit-content;
+  }
+
+  &--centered {
+    align-items: center;
+  }
+
+  &--left {
+    align-items: flex-start;
+  }
+
+  &--right {
+    align-items: flex-end;
+  }
+
+  &__line {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--line-gap, var(--gap, 1rem));
+    width: 100%;
+
+    > * {
+      flex: 1;
+    }
+
+    &--breakpoint {
+      &-4xs {
+        @include breakpoint($breakpoint-4xs) {
+          flex-direction: row;
+        }
+      }
+
+      &-3xs {
+        flex-direction: column;
+
+        @include breakpoint($breakpoint-3xs) {
+          flex-direction: row;
+        }
+      }
+
+      &-2xs {
+        flex-direction: column;
+
+        @include breakpoint($breakpoint-2xs) {
+          flex-direction: row;
+        }
+      }
+
+      &-xs {
+        flex-direction: column;
+
+        @include breakpoint($breakpoint-xs) {
+          flex-direction: row;
+        }
+      }
+
+      &-s {
+        flex-direction: column;
+
+        @include breakpoint($breakpoint-s) {
+          flex-direction: row;
+        }
+      }
+
+      &-m {
+        flex-direction: column;
+
+        @include breakpoint($breakpoint-m) {
+          flex-direction: row;
+        }
+      }
+
+      &-l {
+        flex-direction: column;
+
+        @include breakpoint($breakpoint-l) {
+          flex-direction: row;
+        }
+      }
+
+      &-xl {
+        flex-direction: column;
+
+        @include breakpoint($breakpoint-xl) {
+          flex-direction: row;
+        }
+      }
+
+      &-2xl {
+        flex-direction: column;
+
+        @include breakpoint($breakpoint-2xl) {
+          flex-direction: row;
+        }
+      }
+
+      &-3xl {
+        flex-direction: column;
+
+        @include breakpoint($breakpoint-3xl) {
+          flex-direction: row;
+        }
+      }
+
+      &-4xl {
+        flex-direction: column;
+
+        @include breakpoint($breakpoint-4xl) {
+          flex-direction: row;
+        }
+      }
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.0625rem;
+  }
+
+  &__label {
+    font-weight: 600;
+  }
+
+  &__error {
+    margin-top: 0.25rem;
+    color: $color-error;
+    font-size: 0.875rem;
+  }
+}

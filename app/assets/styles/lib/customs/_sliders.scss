@@ -1,0 +1,247 @@
+@use "../../gui/fonts" as *;
+@use "../variables/theme" as *;
+@use "../variables/breakpoints" as *;
+@use "../mixins/container" as *;
+@use "../mixins/breakpoint" as *;
+
+.base-slider {
+  $block: &;
+
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  &__progress-bar-container {
+    @include container($default-max-width, $spacing);
+
+    margin-block: 1rem;
+  }
+
+  &__progress-percentage {
+    font-weight: $font-weight-semibold;
+    color: var(--base-text-color);
+  }
+
+  &__progress-bar {
+    width: 100%;
+    height: 0.125rem;
+    background: color-mix(in srgb, var(--base-text-color) 10%, transparent);
+  }
+
+  &__progression {
+    width: 0;
+    height: 0.125rem;
+    background: var(--primary-color);
+    transition: width 0.1s linear;
+  }
+
+  &__arrows-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    &--padding-smaller {
+      @include container($huger-max-width);
+    }
+
+    &--padding-small {
+      @include container(94rem);
+    }
+
+    &--padding-medium {
+      @include container($huge-max-width);
+    }
+
+    &--padding-large {
+      @include container($default-max-width);
+    }
+
+    &--padding-larger {
+      @include container($small-max-width);
+    }
+  }
+
+  &__arrow {
+    pointer-events: auto;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-content: center;
+    z-index: 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-control);
+    box-shadow: var(--shadow-soft);
+    transition:
+      box-shadow var(--duration-fast) ease,
+      border-color var(--duration-fast) ease;
+
+    &:hover:not(:disabled),
+    &:focus-visible {
+      border-color: var(--focus-color);
+      box-shadow: var(--shadow-raised);
+    }
+
+    @include breakpoint($breakpoint-m) {
+      width: 3rem;
+      height: 3rem;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    span {
+      width: 0.875rem;
+      height: 0.875rem;
+
+      @include breakpoint($breakpoint-m) {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+  }
+
+  &__arrow-left {
+    left: 0;
+    margin-left: $spacing;
+
+    &--both-left {
+      top: 0;
+      transform: translateY(100%);
+      margin: 0;
+    }
+
+    &--both-right {
+      top: 0;
+      right: 0;
+      left: auto;
+      transform: translateY(100%);
+      margin: 0;
+    }
+  }
+
+  &__arrow-right {
+    right: 0;
+    margin-right: $spacing;
+
+    &--both-left {
+      top: 0;
+      left: 0;
+      right: auto;
+      transform: none;
+      margin: 0;
+    }
+
+    &--both-right {
+      top: 0;
+      transform: none;
+      margin: 0;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    padding-block: 0.5rem 1.5rem;
+    overflow: auto hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &--no-snap {
+      scroll-snap-type: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    &--left-padding > :first-child {
+      flex: 0 0 10rem;
+    }
+
+    &--right-padding > :last-child {
+      flex: 0 0 10rem;
+    }
+  }
+
+  &__item {
+    flex: 0 0 16.75rem;
+    scroll-snap-align: center;
+    height: fit-content;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-card);
+    background: var(--surface-color);
+    transition:
+      border-color var(--duration-normal) ease,
+      box-shadow var(--duration-normal) ease;
+
+    &:is(a):hover,
+    &:focus-visible,
+    &:focus-within {
+      border-color: var(--focus-color);
+      box-shadow: var(--shadow-soft);
+    }
+
+    @include breakpoint($breakpoint-2xl) {
+      flex-basis: 30rem;
+    }
+  }
+
+  &__image-container {
+    overflow: hidden;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+  }
+
+  &__image {
+    width: 16.75rem;
+    max-height: 60dvh;
+    object-fit: cover;
+    object-position: center center;
+
+    @include breakpoint($breakpoint-2xl) {
+      width: 30rem;
+    }
+
+    #{$block}__inner--whole-card-link & {
+      transition: transform 0.2s ease-out;
+    }
+
+    #{$block}__inner--whole-card-link #{$block}__item:focus-visible & {
+      transform: scale(1.05);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      #{$block}__inner--whole-card-link #{$block}__item:hover & {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &__title,
+  &__paragraph {
+    padding-inline: 1rem;
+  }
+
+  &__title {
+    margin-block: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: $font-weight-semibold;
+  }
+
+  &__paragraph {
+    margin-block: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  &__cta {
+    margin-left: 0.375rem;
+  }
+}
